@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Listen from "./Listen";
+import Diagrams from "./Diagrams";
 
 type L = "en" | "ur" | "ua";
 
@@ -38,6 +39,7 @@ export default function TopicView({
       <h1 className="text-xl font-bold mt-2">{t.term}</h1>
 
       {audio && <Listen text={audio} />}
+      <Diagrams section={t.section_no} chunk={t.chunk_no} topic={t.topic_id} />
 
       <div className="tabs">
         <button className={`tab ${lang === "en" ? "on" : ""}`} onClick={() => setLang("en")}>English</button>
